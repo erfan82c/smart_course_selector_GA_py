@@ -4,6 +4,7 @@ Phase 1 - Database core and first-stage genetic algorithm
 - Curriculum and transcripts are loaded from the database (loaders.py) instead of txt files
 - First-stage genetic algorithm selects curriculum courses for the next semester
 
+
 Phase 2 - Second-stage genetic algorithm and registration rules
 - schedule_ga.py: picks one concrete class per chosen course (minimum number of days, no class/exam conflicts, prefers free capacity)
 - pipeline.py: connects stage 1 and stage 2 and writes the weekly schedule report
