@@ -19,10 +19,10 @@ class StudentProfile:
             else:
                 self.failed_only[code] = att_sorted[-1]
         self.passed_units_total = sum(a[2] for a in self.passed.values())
-        last = self.semesters[-1]
-        self.gpa_total = last.gpa_total
+        last = self.semesters[-1] if self.semesters else None
+        self.gpa_total = last.gpa_total if last else 0.0
         self.probation_semesters = [s for s in self.semesters if s.gpa_semester < 12]
-        self.current_term = last.number + 1
+        self.current_term = last.number + 1 if last else 1
         self.total_curriculum_units = sum(c.units for c in courses.values())
         self.progress_percent = (self.passed_units_total / self.total_curriculum_units * 100) if self.total_curriculum_units else 0
         self.remaining_courses = [c for code, c in courses.items() if code not in self.passed]

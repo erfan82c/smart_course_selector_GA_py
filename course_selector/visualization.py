@@ -1,5 +1,7 @@
 from collections import defaultdict
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import seaborn as sns
 
@@ -84,3 +86,4 @@ def plot_all(profile, courses, best_hist, avg_hist, best_chrom_hist, candidates,
 
     plt.tight_layout(rect=[0, 0, 1, 0.96])
     plt.savefig(output_path, dpi=150)
+    plt.close(fig)
