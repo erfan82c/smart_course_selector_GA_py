@@ -9,6 +9,9 @@ from course_selector import db
 from course_selector.ui_theme import P, apply_style, FONT, FONT_BOLD
 from course_selector.ui_auth import LoginFrame, ChangePasswordDialog
 from course_selector.ui_home import HomeFrame
+from course_selector.ui_suggestion import SuggestionFrame
+from course_selector.ui_registration import RegistrationFrame
+from course_selector.ui_transcript import TranscriptFrame
 from course_selector import ui_forms
 
 
@@ -79,6 +82,20 @@ class App(tk.Tk):
     def menu_items(self):
         s = self.session
         items = [("home", "🏠  صفحه اصلی", lambda p: HomeFrame(p, s))]
+        if not s.is_admin:
+            items += [
+                ("suggest", "🧬  پیشنهاد هوشمند دروس", lambda p: SuggestionFrame(p, s)),
+                ("register", "📝  ثبت‌نام و انتخاب واحد", lambda p: RegistrationFrame(p, s)),
+                ("transcript", "📄  کارنامه من", lambda p: TranscriptFrame(p, s)),
+            ]
+        else:
+            if s.can("registrations"):
+                items += [
+                    ("suggest", "🧬  پیشنهاد هوشمند دروس", lambda p: SuggestionFrame(p, s)),
+                    ("register", "📝  ثبت‌نام و انتخاب واحد", lambda p: RegistrationFrame(p, s)),
+                ]
+            if s.can("transcripts"):
+                items.append(("transcript", "📄  کارنامه دانشجویان", lambda p: TranscriptFrame(p, s)))
         if s.is_admin:
             admin_pages = [
                 ("offerings", "offerings", "🏫  ارائه دروس در نیمسال", ui_forms.build_offerings),
