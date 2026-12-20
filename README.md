@@ -21,5 +21,12 @@ Phase 3 - Dark-theme UI, login and admin management forms
 
 
 
+Phase 4 - Student features
+- Smart suggestion page (two-stage GA, weekly timetable, final registration)
+- Course registration page with all checks
+- Transcript entry form stored in the database
+
+
+
 Run:  pip install -r requirements.txt  &&  python main.py
-Admin: admin / admin123   (edu / edu123 has limited permissions)
+Student: 401220101 / 123456
