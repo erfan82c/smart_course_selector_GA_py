@@ -12,6 +12,7 @@ from course_selector.ui_home import HomeFrame
 from course_selector.ui_suggestion import SuggestionFrame
 from course_selector.ui_registration import RegistrationFrame
 from course_selector.ui_transcript import TranscriptFrame
+from course_selector.ui_evaluation import EvaluationFrame
 from course_selector import ui_forms
 
 
@@ -96,6 +97,7 @@ class App(tk.Tk):
                 ]
             if s.can("transcripts"):
                 items.append(("transcript", "📄  کارنامه دانشجویان", lambda p: TranscriptFrame(p, s)))
+        items.append(("evaluation", "⭐  ارزیابی اساتید", lambda p: EvaluationFrame(p, s)))
         if s.is_admin:
             admin_pages = [
                 ("offerings", "offerings", "🏫  ارائه دروس در نیمسال", ui_forms.build_offerings),
