@@ -3,14 +3,14 @@
 - Embedded sample data (course_selector/seed_data.py, seed.py): 3 students, 7 instructors, 2 admins, 64 courses, 85 offerings
 - Curriculum and transcripts are loaded from the database (loaders.py) instead of txt files
 - First-stage genetic algorithm selects curriculum courses for the next semester
----------------
+<br>
 
 
 ## Phase 2 - Second-stage genetic algorithm and registration rules
 - schedule_ga.py: picks one concrete class per chosen course (minimum number of days, no class/exam conflicts, prefers free capacity)
 - pipeline.py: connects stage 1 and stage 2 and writes the weekly schedule report
 - registration.py: registration rules (permission, capacity, prerequisites, unit limit, conflicts)
----------------
+<br>
 
 
 ## Phase 3 - Dark-theme UI, login and admin management forms
@@ -18,17 +18,14 @@
 - Generic CRUD form (search, insert, update, delete) used for universities, majors, instructors, students,
   admins, courses, curriculum, semesters and offerings
 - Per-major project and internship course settings
----------------
+<br>
 
 
 ## Phase 4 - Student features
 - Smart suggestion page (two-stage GA, weekly timetable, final registration)
 - Course registration page with all checks
 - Transcript entry form stored in the database
----------------
-
-
-**Completed Phase:**
+<br>
 
 
 **Run Guide**
